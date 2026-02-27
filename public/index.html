@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Festival Poster Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Bebas+Neue&family=Space+Grotesk:wght@400;700&family=Anton&family=Oswald:wght@400;700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<div class="app-wrapper panel-open" id="app-wrapper">
+
+  <!-- CONTROL PANEL -->
+  <aside class="control-panel" id="control-panel">
+
+    <div class="panel-topbar">
+      <h1>Festival Poster</h1>
+    </div>
+
+    <div class="panel-scroll" id="panel-scroll">
+
+      <!-- Save & Share -->
+      <div class="panel-section">
+        <div class="section-header" data-target="save-body">
+          <span>Save &amp; Share</span>
+          <span class="chevron">▾</span>
+        </div>
+        <div class="section-body" id="save-body">
+          <button id="save-btn" class="btn-primary">Save Poster</button>
+          <div id="share-info" class="share-info hidden">
+            <span id="share-url" class="share-url"></span>
+            <div class="share-actions">
+              <button id="copy-btn" class="btn-secondary">Copy Link</button>
+              <a id="view-link" href="#" target="_blank" class="btn-secondary" style="text-decoration:none;display:inline-flex;align-items:center;">Open ↗</a>
+            </div>
+          </div>
+          <div id="save-status" class="save-status"></div>
+        </div>
+      </div>
+
+      <!-- Export -->
+      <div class="panel-section">
+        <div class="section-header" data-target="export-body">
+          <span>Export</span>
+          <span class="chevron">▾</span>
+        </div>
+        <div class="section-body" id="export-body">
+          <button id="export-btn" class="btn-secondary" style="width:100%">Download as PNG</button>
+        </div>
+      </div>
+
+      <!-- Poster Settings -->
+      <div class="panel-section">
+        <div class="section-header" data-target="poster-body">
+          <span>Poster Settings</span>
+          <span class="chevron">▾</span>
+        </div>
+        <div class="section-body" id="poster-body">
+          <label>
+            Poster Name
+            <input type="text" id="input-name" placeholder="My Festival Poster" />
+          </label>
+          <label>
+            Aspect Ratio
+            <select id="select-aspect-ratio">
+              <option value="3/4">3:4 (Portrait — default)</option>
+              <option value="4/5">4:5 (Instagram Portrait)</option>
+              <option value="1/1">1:1 (Square)</option>
+              <option value="5/4">5:4 (Landscape)</option>
+              <option value="4/3">4:3 (Landscape)</option>
+              <option value="16/9">16:9 (Widescreen)</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <!-- Header -->
+      <div class="panel-section">
+        <div class="section-header" data-target="header-body">
+          <span>Header</span>
+          <span class="chevron">▾</span>
+        </div>
+        <div class="section-body" id="header-body">
+          <label>
+            Dates
+            <textarea id="input-dates" rows="2" placeholder="May 2 – 3, 2025"></textarea>
+          </label>
+          <label>
+            Venue
+            <textarea id="input-venue" rows="2" placeholder="Venue Name"></textarea>
+          </label>
+          <div style="margin-bottom:10px">
+            <div style="font-size:12px;color:var(--text-muted);margin-bottom:5px">Logo</div>
+            <input type="file" id="input-logo" accept="image/*" class="file-input" />
+            <label for="input-logo" class="btn-upload" style="display:block;text-align:center">Upload Logo</label>
+            <div id="logo-preview-wrap" class="img-preview-wrap hidden" style="margin-top:6px">
+              <img id="logo-preview-img" alt="logo" />
+              <button class="btn-clear" id="logo-clear" title="Remove logo">✕</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Background -->
+      <div class="panel-section">
+        <div class="section-header" data-target="bg-body">
+          <span>Background</span>
+          <span class="chevron">▾</span>
+        </div>
+        <div class="section-body" id="bg-body">
+
+          <!-- Mode selector -->
+          <div class="btn-group" id="bg-mode-group">
+            <button class="btn-mode" data-mode="image">Image</button>
+            <button class="btn-mode" data-mode="gradient">Gradient</button>
+            <button class="btn-mode" data-mode="solid">Solid</button>
+          </div>
+
+          <!-- Image mode -->
+          <div id="bg-image-opts">
+            <input type="file" id="input-bg-image" accept="image/*" class="file-input" />
+            <label for="input-bg-image" class="btn-upload" style="display:block;text-align:center">Upload Background</label>
+            <div id="bg-image-preview" class="focus-picker hidden"></div>
+          </div>
+
+          <!-- Gradient mode -->
+          <div id="bg-gradient-opts" class="hidden">
+            <div class="btn-group" id="gradient-type-group">
+              <button class="btn-mode" data-gradtype="linear">Linear</button>
+              <button class="btn-mode" data-gradtype="radial">Radial</button>
+            </div>
+            <div id="gradient-angle-row" class="range-row">
+              <div class="range-label">
+                <span>Angle</span>
+                <span id="gradient-angle-val">135°</span>
+              </div>
+              <input type="range" id="input-gradient-angle" min="0" max="360" value="135" />
+            </div>
+            <div style="font-size:12px;color:var(--text-muted);margin-bottom:5px">Color Stops</div>
+            <div id="gradient-stops-list"></div>
+            <button id="add-gradient-stop" class="btn-secondary" style="width:100%;margin-bottom:8px">+ Add Stop</button>
+            <div id="gradient-preview" class="gradient-swatch"></div>
+          </div>
+
+          <!-- Solid mode -->
+          <div id="bg-solid-opts" class="hidden">
+            <div class="color-row">
+              <label>Color</label>
+              <input type="color" id="input-solid-color" value="#1a1a2e" />
+            </div>
+          </div>
+
+          <!-- Overlay (always visible) -->
+          <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--panel-border)">
+            <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);margin-bottom:8px">Overlay</div>
+            <div class="color-row">
+              <label>Color</label>
+              <input type="color" id="input-overlay-color" value="#000000" />
+            </div>
+            <div class="range-row">
+              <div class="range-label">
+                <span>Opacity</span>
+                <span id="overlay-opacity-val">40%</span>
+              </div>
+              <input type="range" id="input-overlay-opacity" min="0" max="100" value="40" />
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Typography -->
+      <div class="panel-section">
+        <div class="section-header" data-target="typo-body">
+          <span>Typography</span>
+          <span class="chevron">▾</span>
+        </div>
+        <div class="section-body" id="typo-body">
+          <label>
+            Font Family
+            <select id="select-font">
+              <option value="Inter">Inter</option>
+              <option value="Bebas Neue">Bebas Neue</option>
+              <option value="Space Grotesk">Space Grotesk</option>
+              <option value="Anton">Anton</option>
+              <option value="Oswald">Oswald</option>
+              <option value="Montserrat">Montserrat</option>
+            </select>
+          </label>
+          <div class="color-row">
+            <label>Header Text</label>
+            <input type="color" id="input-header-color" value="#ffffff" />
+          </div>
+          <div class="color-row">
+            <label>Tier Labels</label>
+            <input type="color" id="input-tier-label-color" value="#ffffff" />
+          </div>
+          <div class="color-row">
+            <label>Artist Name</label>
+            <input type="color" id="input-artist-name-color" value="#ffffff" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Lineup Tiers -->
+      <div class="panel-section">
+        <div class="section-header" data-target="tiers-body">
+          <span>Lineup Tiers</span>
+          <span class="chevron">▾</span>
+        </div>
+        <div class="section-body" id="tiers-body">
+          <div id="tiers-list"></div>
+          <button id="add-tier-btn" class="btn-primary">+ Add Tier</button>
+        </div>
+      </div>
+
+    </div><!-- /panel-scroll -->
+  </aside>
+
+  <!-- PREVIEW PANE -->
+  <main class="preview-pane" id="preview-pane">
+    <div id="poster-canvas"></div>
+  </main>
+
+</div><!-- /app-wrapper -->
+
+<!-- Floating toggle button -->
+<button class="toggle-btn" id="toggle-btn">✕ Close</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

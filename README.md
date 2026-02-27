@@ -1,99 +1,94 @@
 # Festival Poster Generator
 
-A self-contained web app for creating festival event posters with live preview and export functionality.
+A mobile-first web app for creating festival event posters with a live preview, tiered artist lineup, and public share links.
 
 ## Features
 
-- **5:4 aspect ratio poster canvas** with live preview
-- **Header configuration**: dates, venue, logo upload
-- **Tiered lineup grid**: add multiple tiers with artist images and names
-- **Customizable background**: image upload with color overlay and opacity control
-- **Typography controls**: font selection and color customization
-- **Artist card spanning**: configure column span (1-3) for flexible layouts
-- **Export**: download as high-quality PNG
-- **Sharing**: generate public share links for read-only poster views
+- **Live poster preview** — edits reflect instantly
+- **Multiple aspect ratios** — 3:4, 4:5, 1:1, 5:4, 4:3, 16:9
+- **Header** — dates, venue, logo upload
+- **Background** — image with focus point, CSS gradient (linear/radial), or solid colour + overlay
+- **Tiered lineup** — multiple tiers, each with rows of artist cards
+- **Artist cards** — photo with focus point, optional logo, name visibility toggle, col/row span (1–3)
+- **Typography** — font picker, colour controls
+- **Auto-save** — debounced 2 s after each change (after first explicit save)
+- **Public share links** — `/p/:slug` for read-only poster views
+- **Export PNG** — html2canvas-based download
 
 ## Tech Stack
 
-- **Frontend**: React (via zo.space pages)
-- **Backend**: Hono API routes (via zo.space)
-- **Storage**: File-based (assets + JSON sessions)
-- **Styling**: Tailwind CSS with custom gradients
+| Layer | Technology |
+|---|---|
+| Backend | Express (Node.js) |
+| Database | SQLite via `better-sqlite3` |
+| File uploads | multer (memory storage, MD5 dedup) |
+| Frontend | Vanilla JS + HTML (no build step) |
+| Styling | CSS custom properties, mobile-first |
+| Fonts | Google Fonts CDN |
+| Export | html2canvas CDN |
 
-## Hosted on zo.space
+## Install & Run
 
-This app is built using [zo.space](https://zo.space) routes:
+```bash
+# 1. Install dependencies
+npm install
 
-### API Routes
-- `POST /api/festival-poster/upload` - Upload images
-- `GET /api/festival-poster/assets/:filename` - Serve uploaded assets
-- `POST /api/festival-poster/sessions` - Create new poster session
-- `GET /api/festival-poster/sessions/:id` - Load session by ID
-- `PUT /api/festival-poster/sessions/:id` - Update session (auto-save)
-- `GET /api/festival-poster/sessions/by-slug/:slug` - Load by public slug
+# 2. Copy env file (defaults work out of the box)
+cp .env.example .env
 
-### Pages
-- `/festival-poster` - Main editor interface
-- `/festival-poster/view/:slug` - Public read-only poster view
-
-## Session Structure
-
-Sessions are stored as JSON files in `sessions/` with this structure:
-
-```json
-{
-  "id": "uuid",
-  "slug": "8-char-slug",
-  "created_at": "ISO timestamp",
-  "updated_at": "ISO timestamp",
-  "config": {
-    "header": {
-      "dates": "May 2 – 3, 2025",
-      "venue": "Venue Name",
-      "logo_url": "/api/festival-poster/assets/abc123.png"
-    },
-    "background": {
-      "image_url": "/api/festival-poster/assets/def456.jpg",
-      "overlay_color": "#000000",
-      "overlay_opacity": 0.4
-    },
-    "typography": {
-      "font_family": "Bebas Neue",
-      "header_color": "#ffffff",
-      "tier_label_color": "#ffffff",
-      "artist_name_bg": "#000000",
-      "artist_name_color": "#ffffff"
-    },
-    "tiers": [
-      {
-        "id": "tier-uuid",
-        "label": "Headliners",
-        "height": 200,
-        "rows": [
-          {
-            "artists": [
-              {
-                "id": "artist-uuid",
-                "name": "Artist Name",
-                "image_url": "/api/festival-poster/assets/ghi789.jpg",
-                "col_span": 3
-              }
-            ]
-          }
-        ]
-      }
-    ]
-  }
-}
+# 3. Start the server
+npm run dev
 ```
 
-## Development
+Open **http://localhost:3000** in your browser.
 
-This app runs entirely on zo.space. To deploy:
+The `uploads/` directory and `db.sqlite` are created automatically on first run.
 
-1. Copy the API routes to your zo.space instance
-2. Copy the page routes to your zo.space instance
-3. Ensure `assets/` and `sessions/` directories exist on your zo server
+## Environment Variables
+
+| Variable | Default | Description |
+|---|---|---|
+| `PORT` | `3000` | HTTP port |
+| `UPLOAD_DIR` | `./uploads` | Directory for uploaded images |
+| `DB_PATH` | `./db.sqlite` | SQLite database path |
+| `BASE_URL` | `http://localhost:3000` | Used for share link display |
+
+## Project Structure
+
+```
+/
+├── server/
+│   ├── index.js            # Express app entry point
+│   ├── db.js               # SQLite setup & schema
+│   └── routes/
+│       ├── assets.js       # POST /api/assets/upload
+│       └── sessions.js     # POST/PUT/GET /api/sessions
+├── public/
+│   ├── index.html          # Editor UI
+│   ├── view.html           # Read-only share view
+│   ├── app.js              # All frontend logic
+│   └── style.css           # Styles
+├── uploads/                # User-uploaded images (gitignored)
+├── .env.example
+├── package.json
+└── README.md
+```
+
+## API
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `POST` | `/api/assets/upload` | Upload image; deduped by MD5 hash |
+| `POST` | `/api/sessions` | Create session; returns `{ id, slug, config }` |
+| `PUT` | `/api/sessions/:id` | Update session config |
+| `GET` | `/api/sessions/:slug` | Fetch session by public slug |
+
+## Pages
+
+| Path | Description |
+|---|---|
+| `/` | Poster editor |
+| `/p/:slug` | Public read-only poster view |
 
 ## License
 
