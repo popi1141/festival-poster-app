@@ -1,0 +1,17 @@
+# Assets and sessions (user data)
+assets/*
+sessions/*
+
+# Keep directory structure
+!assets/.gitkeep
+!sessions/.gitkeep
+
+# Node modules (if any get added later)
+node_modules/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
