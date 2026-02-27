@@ -1,17 +1,24 @@
-# Assets and sessions (user data)
-assets/*
-sessions/*
+# User-generated data
+uploads/*
+!uploads/.gitkeep
+db.sqlite
 
-# Keep directory structure
-!assets/.gitkeep
-!sessions/.gitkeep
-
-# Node modules (if any get added later)
+# Dependencies
 node_modules/
+
+# Environment
+.env
 
 # Logs
 *.log
+npm-debug.log*
 
 # OS files
 .DS_Store
 Thumbs.db
+
+# Legacy zo.space data dirs
+assets/*
+!assets/.gitkeep
+sessions/*
+!sessions/.gitkeep

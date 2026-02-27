@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Festival Poster Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;600;700&family=Anton&family=Oswald:wght@700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="app" class="app-wrapper">
+    <!-- Panel toggle button -->
+    <button id="panel-toggle" class="panel-toggle" aria-label="Toggle editor panel">
+      <span id="toggle-icon">☰</span>
+      <span class="toggle-label" id="toggle-label"> Edit</span>
+    </button>
+
+    <!-- Control panel -->
+    <aside id="control-panel" class="control-panel">
+      <div class="panel-inner">
+        <div class="panel-header">
+          <h1 class="panel-title">Poster Editor</h1>
+          <div id="save-status" class="save-status"></div>
+        </div>
+        <div id="panel-sections">
+          <!-- Sections rendered by JS -->
+        </div>
+      </div>
+    </aside>
+
+    <!-- Preview pane -->
+    <main id="preview-pane" class="preview-pane">
+      <div id="poster-canvas" class="poster-canvas">
+        <!-- Poster rendered by JS -->
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"
+          crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
